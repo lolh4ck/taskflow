@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks/1
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Задание номер 1 обновлено\",\r
+
+    \    \"description\": \"Тестирование освобождения лимита активных задач\",\r
+
+    \    \"deadline\": \"2026-12-31\",\r
+
+    \    \"status\": \"CANCELLED\",\r
+
+    \    \"assignee\": \"BigBoss\"\r
+
+    }"
+order: 7000
