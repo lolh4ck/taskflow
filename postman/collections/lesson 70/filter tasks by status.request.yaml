@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks?status=IN_PROGRESS
+method: GET
+queryParams:
+  - key: status
+    value: IN_PROGRESS
+    disabled: false
+    description: ""
+order: 5000
