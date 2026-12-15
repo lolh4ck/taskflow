@@ -1,0 +1,9 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks?status=NEW
+method: GET
+queryParams:
+  status: NEW
+body:
+  type: json
+  content: ""
+order: 2000

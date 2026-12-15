@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Просроченная задача\",\r
+
+    \    \"description\": \"Проверка BR-8 урок 71\",\r
+
+    \    \"deadline\": \"2026-12-15\",\r
+
+    \    \"assignee\": \"TestUser\"\r
+
+    }"
+order: 10000

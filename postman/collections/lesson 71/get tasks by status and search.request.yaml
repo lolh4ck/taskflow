@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks?status=NEW&search=активная
+method: GET
+queryParams:
+  status: NEW
+  search: активная
+order: 4000

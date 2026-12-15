@@ -5,6 +5,7 @@ import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import kg.megalab.taskflow.dto.TaskCreateRequest;
 import kg.megalab.taskflow.dto.TaskResponse;
+import kg.megalab.taskflow.dto.TaskStatsResponse;
 import kg.megalab.taskflow.dto.TaskUpdateRequest;
 import kg.megalab.taskflow.model.TaskStatus;
 import kg.megalab.taskflow.service.TaskService;
@@ -29,6 +30,16 @@ public class TaskController {
             @RequestParam(required = false) @Size(max = 100) String search) {
 
         return taskService.findAll(status, search);
+    }
+
+    @GetMapping("/overdue")
+    public List<TaskResponse> findOverdue(){
+        return taskService.findOverdue();
+    }
+
+    @GetMapping("/stats")
+    public TaskStatsResponse getStats(){
+        return taskService.getStats();
     }
 
     @GetMapping("{id}")
