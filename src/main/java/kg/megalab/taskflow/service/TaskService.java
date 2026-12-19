@@ -3,6 +3,7 @@ package kg.megalab.taskflow.service;
 import kg.megalab.taskflow.dto.TaskCreateRequest;
 import kg.megalab.taskflow.dto.TaskResponse;
 import kg.megalab.taskflow.dto.TaskUpdateRequest;
+import kg.megalab.taskflow.exception.BusinessRuleException;
 import kg.megalab.taskflow.mapper.TaskMapper;
 import kg.megalab.taskflow.model.Task;
 import kg.megalab.taskflow.model.TaskStatus;
@@ -49,8 +50,15 @@ public class TaskService {
 
     public TaskResponse update(Long id, TaskUpdateRequest request) {
         Task task = getTaskOrThrow(id);
-        taskMapper.updateEntity(task, request);
 
+        if(task.getStatus().isFinal()){
+            throw new BusinessRuleException("Задачу в статусе " + task.getStatus() + " нельзя изменить!");
+        }
+
+        if(!task.getStatus().canTransitionTo(request.status())){
+            throw new BusinessRuleException("Недопустимый переход статуса: " + task.getStatus() + " -> " + request.status());
+        }
+        taskMapper.updateEntity(task, request);
         return taskMapper.toResponse(taskRepository.save(task));
     }
 

@@ -1,0 +1,17 @@
+$kind: http-request
+name: http://localhost:8081/api/v1/tasks
+description: ""
+url: http://localhost:8081/api/v1/tasks
+method: POST
+headers:
+  Content-Type: text/plain
+body:
+  type: text
+  content: Проверка ошибки 415
+settings:
+  protocolVersion: auto
+  strictSSL: false
+  followRedirects: true
+  disableCookies: false
+  maxResponseSize: 52428800
+order: 1000
