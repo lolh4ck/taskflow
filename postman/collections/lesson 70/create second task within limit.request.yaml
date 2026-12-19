@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Активная задача 2\",\r
+
+    \    \"description\": \"Проверка лимита активных задач\",\r
+
+    \    \"deadline\": \"2026-12-31\",\r
+
+    \    \"assignee\": \"BigBoss\"\r
+
+    }"
+order: 13000

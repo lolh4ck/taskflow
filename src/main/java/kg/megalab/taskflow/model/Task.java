@@ -1,16 +1,39 @@
 package kg.megalab.taskflow.model;
 
+import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "tasks")
 public class Task {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(nullable = false, length = 100)
     private String title;
+
+    @Column(length = 1000)
     private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
     private TaskStatus status;
+
+    @Column(nullable = false)
     private LocalDateTime createdAt;
+
     private LocalDate deadline;
+
+    @Column(length = 100)
     private String assignee;
+
+    public Task() {
+    }
+
+
 
     public LocalDate getDeadline() {
         return deadline;

@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks?search=Урок
+method: GET
+queryParams:
+  search: Урок
+order: 6000
