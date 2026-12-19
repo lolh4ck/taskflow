@@ -1,5 +1,6 @@
 package kg.megalab.taskflow.service;
 
+import kg.megalab.taskflow.config.LimitsProperties;
 import kg.megalab.taskflow.dto.TaskCreateRequest;
 import kg.megalab.taskflow.dto.TaskResponse;
 import kg.megalab.taskflow.dto.TaskUpdateRequest;
@@ -20,10 +21,12 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
+    private final LimitsProperties limits;
 
-    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper){
+    public TaskService(TaskRepository taskRepository, TaskMapper taskMapper, LimitsProperties limits){
         this.taskRepository = taskRepository;
         this.taskMapper = taskMapper;
+        this.limits = limits;
     }
 
     public List<TaskResponse> findAll() {
@@ -31,6 +34,7 @@ public class TaskService {
     }
 
     public TaskResponse create(TaskCreateRequest request) {
+        checkAssigneeLimit(request.assignee(), null);
         Task task = taskMapper.toEntity(request);
 
         task.setStatus(TaskStatus.NEW);
@@ -58,6 +62,8 @@ public class TaskService {
         if(!task.getStatus().canTransitionTo(request.status())){
             throw new BusinessRuleException("Недопустимый переход статуса: " + task.getStatus() + " -> " + request.status());
         }
+
+        checkAssigneeLimit(request.assignee(), id);
         taskMapper.updateEntity(task, request);
         return taskMapper.toResponse(taskRepository.save(task));
     }
@@ -76,5 +82,20 @@ public class TaskService {
                         || (task.getTitle() != null && task.getTitle().toLowerCase().contains(search.toLowerCase())))
                 .sorted(Comparator.comparing(Task::getCreatedAt).reversed())
                 .map(taskMapper::toResponse).toList();
+    }
+
+    private void checkAssigneeLimit(String assignee, Long excludeTaskId){
+        if(assignee == null || assignee.isBlank()){
+            return;
+        }
+
+        long active = taskRepository.findAll().stream()
+                .filter(t -> assignee.equals(t.getAssignee()))
+                .filter(t -> !t.getStatus().isFinal())
+                .filter(t -> !t.getId().equals(excludeTaskId)).count();
+
+        if(active >= limits.maxActiveTasksPerAssignee()){
+            throw new BusinessRuleException("У исполнителя " + assignee + " уже " + active + " активных задач - это максимум!");
+        }
     }
 }
