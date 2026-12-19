@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Проверка логирования урок 72\",\r
+
+    \  \"description\": \"Проверка INFO-логирования создания задачи\",\r
+
+    \  \"assignee\": \"LoggingTester\",\r
+
+    \  \"deadline\": \"2026-12-31\"\r
+
+    }"
+order: 2000

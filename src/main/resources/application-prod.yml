@@ -3,5 +3,7 @@ spring:
     banner-mode: off
 
 logging:
+  file:
+    name: logs/taskflow.log
   level:
     kg.megalab.taskflow: INFO

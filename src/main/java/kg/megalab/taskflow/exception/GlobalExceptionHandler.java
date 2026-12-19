@@ -25,6 +25,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(BusinessRuleException.class)
     public ProblemDetail handleBusinessRule(BusinessRuleException e, HttpServletRequest request){
+        log.warn("Отклонено: {}", e.getMessage());
         return problem(HttpStatus.CONFLICT, e.getMessage(), request);
     }
 
