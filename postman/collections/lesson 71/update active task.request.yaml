@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:8081/api/v1/tasks/3
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Активная задача 2\",\r
+
+    \    \"description\": \"Проверка BR-5 при обновлении\",\r
+
+    \    \"status\": \"IN_PROGRESS\",\r
+
+    \    \"deadline\": \"2026-12-31\",\r
+
+    \    \"assignee\": \"BigBoss\"\r
+
+    }"
+order: 9000
