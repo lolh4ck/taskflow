@@ -10,6 +10,8 @@ import kg.megalab.taskflow.mapper.TaskMapper;
 import kg.megalab.taskflow.model.Task;
 import kg.megalab.taskflow.model.TaskStatus;
 import kg.megalab.taskflow.repository.TaskRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import kg.megalab.taskflow.exception.TaskNotFoundException;
@@ -22,6 +24,8 @@ import java.util.Map;
 
 @Service
 public class TaskService {
+
+    private static final Logger log = LoggerFactory.getLogger(TaskService.class);
 
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
@@ -47,7 +51,9 @@ public class TaskService {
         task.setStatus(TaskStatus.NEW);
         task.setCreatedAt(LocalDateTime.now());
 
-        return taskMapper.toResponse(taskRepository.save(task));
+        Task saved = taskRepository.save(task);
+        log.info("Создана задача id={}, исполнитель={}", saved.getId(), saved.getAssignee());
+        return taskMapper.toResponse(saved);
     }
 
     public TaskResponse findById(Long id) {
@@ -69,10 +75,19 @@ public class TaskService {
         if(!task.getStatus().canTransitionTo(request.status())){
             throw new BusinessRuleException("Недопустимый переход статуса: " + task.getStatus() + " -> " + request.status());
         }
-
         checkAssigneeLimit(request.assignee(), id);
+
+        TaskStatus oldStatus = task.getStatus();
+
         taskMapper.updateEntity(task, request);
-        return taskMapper.toResponse(taskRepository.save(task));
+        Task saved = taskRepository.save(task);
+
+        log.info("Изменена задача id={}, исполнитель={}", saved.getId(), saved.getAssignee());
+
+        if (oldStatus != saved.getStatus()) {
+            log.info("Задача id={}: {} → {}", saved.getId(), oldStatus, saved.getStatus());
+        }
+        return taskMapper.toResponse(saved);
     }
 
     public void delete(Long id) {
@@ -80,9 +95,11 @@ public class TaskService {
             throw new TaskNotFoundException(id);
         }
         taskRepository.deleteById(id);
+        log.info("Удалена задача id = {}", id);
     }
 
     public List<TaskResponse> findAll(TaskStatus status, String search) {
+        log.debug("Фильтры: status={}, search={}", status, search);
         boolean hasSearch = search != null && !search.isBlank();
 
         List<Task> tasks;
